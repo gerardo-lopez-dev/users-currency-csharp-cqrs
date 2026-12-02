@@ -40,7 +40,7 @@ public sealed class ConvertCurrencyHandler(AppReadDbContextFactory readContextFa
         var to = await toTask ?? throw new NotFoundException($"No existe la moneda {toCode}.");
 
         var baseAmount = request.Amount * from.RateToBase;
-        var convertedAmount = Round(baseAmount / to.RateToBase);
+        var convertedAmount = MoneyRounding.Round(baseAmount / to.RateToBase);
 
         return new ConvertCurrencyResponse(from.Code, to.Code, request.Amount, convertedAmount);
     }
@@ -58,20 +58,6 @@ public sealed class ConvertCurrencyHandler(AppReadDbContextFactory readContextFa
     }
 
     private static string Normalize(string code) => code.Trim().ToUpperInvariant();
-
-    /// <summary>
-    /// Dos decimales con redondeo comercial (medio hacia arriba) y sin ceros finales, para que
-    /// 730000 no salga como 730000.00.
-    /// </summary>
-    private static decimal Round(decimal value)
-    {
-        var rounded = Math.Round(value, 2, MidpointRounding.AwayFromZero);
-
-        return decimal.Parse(
-            rounded.ToString("G29", System.Globalization.CultureInfo.InvariantCulture),
-            System.Globalization.CultureInfo.InvariantCulture
-        );
-    }
 }
 
 public sealed class ConvertCurrencyValidator : AbstractValidator<ConvertCurrencyQuery>

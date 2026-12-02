@@ -135,4 +135,75 @@ public sealed class BulkTests : IntegrationTest
             error.Reason.Contains("Ya existe", StringComparison.Ordinal)
         );
     }
+
+    [Fact]
+    public async Task Reports_a_duplicate_inside_the_batch()
+    {
+        var ct = TestContext.Current.CancellationToken;
+
+        var response = await Client.PostAsJsonAsync(
+            "/users/bulk",
+            new
+            {
+                users = new[]
+                {
+                    new { name = "Primero", email = "dup.batch@test.com" },
+                    new { name = "Segundo", email = "dup.batch@test.com" },
+                },
+            },
+            ct
+        );
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var result = await response.Content.ReadFromJsonAsync<BulkCreateUsersResult>(ct);
+        Assert.Equal(1, result!.Created);
+        Assert.Equal(1, result.Failed);
+        Assert.Contains(
+            "repetido",
+            result.Errors.Single().Reason,
+            StringComparison.OrdinalIgnoreCase
+        );
+    }
+
+    [Fact]
+    public async Task Reports_an_email_that_already_exists()
+    {
+        var ct = TestContext.Current.CancellationToken;
+
+        var existing = await Client.PostAsJsonAsync(
+            "/users",
+            new { name = "Existente", email = "existing.batch@test.com" },
+            ct
+        );
+        Assert.Equal(HttpStatusCode.Created, existing.StatusCode);
+
+        var response = await Client.PostAsJsonAsync(
+            "/users/bulk",
+            new { users = new[] { new { name = "Repetido", email = "existing.batch@test.com" } } },
+            ct
+        );
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var result = await response.Content.ReadFromJsonAsync<BulkCreateUsersResult>(ct);
+        Assert.Equal(0, result!.Created);
+        Assert.Equal(1, result.Failed);
+        Assert.Contains("Ya existe", result.Errors.Single().Reason, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Rejects_a_batch_over_the_maximum()
+    {
+        var ct = TestContext.Current.CancellationToken;
+
+        var users = Enumerable
+            .Range(0, 1_001)
+            .Select(index => new { name = $"Usuario {index}", email = $"max.{index}@test.com" })
+            .ToArray();
+
+        var response = await Client.PostAsJsonAsync("/users/bulk", new { users }, ct);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
 }

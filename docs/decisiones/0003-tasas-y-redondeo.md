@@ -30,5 +30,6 @@ La conversión necesita tasas por moneda y una regla de redondeo. El enunciado t
 ## Dónde se ve
 
 - `src/Infrastructure/DatabaseSeeder.cs`: PYG y USD.
-- `src/Application/CurrencyConversion/ConvertCurrency.cs`: `Round`.
+- `src/Application/CurrencyConversion/MoneyRounding.cs`: el redondeo, aislado para poder testearlo.
+- `tests/Api.Tests/MoneyRoundingTests.cs`: los empates, los negativos y los ceros finales.
 - `tests/Api.Tests/CurrencyConversionTests.cs`: 100 USD → 730000, 730000 PYG → 100 y 1234 PYG → 0.17.
