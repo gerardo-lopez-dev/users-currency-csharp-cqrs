@@ -35,14 +35,27 @@ public sealed class UsersTests : IntegrationTest
 
         var update = await Client.PutAsJsonAsync(
             $"/users/{user.Id}",
-            new { name = "Ana Torres Gómez", isActive = false },
+            new
+            {
+                name = "Ana Torres Gómez",
+                email = "ana.torres@test.com",
+                isActive = false,
+            },
             ct
         );
         Assert.Equal(HttpStatusCode.OK, update.StatusCode);
 
         var updated = await update.Content.ReadFromJsonAsync<UserDto>(ct);
         Assert.Equal("Ana Torres Gómez", updated!.Name);
+        Assert.Equal("ana.torres@test.com", updated.Email);
         Assert.False(updated.IsActive);
+
+        var partial = await Client.PutAsJsonAsync(
+            $"/users/{user.Id}",
+            new { name = "Solo el nombre" },
+            ct
+        );
+        Assert.Equal(HttpStatusCode.BadRequest, partial.StatusCode);
 
         var delete = await Client.DeleteAsync($"/users/{user.Id}", ct);
         Assert.Equal(HttpStatusCode.NoContent, delete.StatusCode);

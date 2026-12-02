@@ -23,33 +23,22 @@ public sealed class UpdateUserHandler(IDbContextFactory<AppDbContext> contextFac
             cancellationToken
         ) ?? throw new NotFoundException($"No existe el usuario {request.Id}.");
 
-        if (!string.IsNullOrWhiteSpace(request.Name))
-        {
-            user.Name = request.Name.Trim();
-        }
+        var email = request.Email!.Trim().ToLowerInvariant();
 
-        if (!string.IsNullOrWhiteSpace(request.Email))
-        {
-            var email = request.Email.Trim().ToLowerInvariant();
-
-            if (
-                email != user.Email
-                && await db.Users.AnyAsync(
-                    other => other.Email == email && other.Id != request.Id,
-                    cancellationToken
-                )
+        if (
+            email != user.Email
+            && await db.Users.AnyAsync(
+                other => other.Email == email && other.Id != request.Id,
+                cancellationToken
             )
-            {
-                throw new ConflictException($"Ya existe un usuario con el email {email}.");
-            }
-
-            user.Email = email;
-        }
-
-        if (request.IsActive is { } isActive)
+        )
         {
-            user.IsActive = isActive;
+            throw new ConflictException($"Ya existe un usuario con el email {email}.");
         }
+
+        user.Name = request.Name!.Trim();
+        user.Email = email;
+        user.IsActive = request.IsActive!.Value;
 
         await db.SaveChangesAsync(cancellationToken);
 
@@ -65,14 +54,18 @@ public sealed class UpdateUserValidator : AbstractValidator<UpdateUserCommand>
             .NotEmpty()
             .WithMessage("El nombre es obligatorio.")
             .MaximumLength(100)
-            .WithMessage("El nombre no puede superar los 100 caracteres.")
-            .When(command => command.Name is not null);
+            .WithMessage("El nombre no puede superar los 100 caracteres.");
 
         RuleFor(command => command.Email)
+            .NotEmpty()
+            .WithMessage("El email es obligatorio.")
             .EmailAddress()
             .WithMessage("El email no tiene un formato válido.")
             .MaximumLength(256)
-            .WithMessage("El email no puede superar los 256 caracteres.")
-            .When(command => command.Email is not null);
+            .WithMessage("El email no puede superar los 256 caracteres.");
+
+        RuleFor(command => command.IsActive)
+            .NotNull()
+            .WithMessage("El campo isActive es obligatorio.");
     }
 }
