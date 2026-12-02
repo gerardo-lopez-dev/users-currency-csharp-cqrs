@@ -49,7 +49,7 @@ Verificados el 2026-12-02 con el SDK 10.0.115:
 
 Es el mismo flujo de `library-csharp-layered`, sin OpenSpec. La persona interviene tres veces (✋).
 
-1. **Plan.** Se toma la primera historia `Pendiente` de [`docs/backlog.md`](docs/backlog.md), se le da el número siguiente, se marca `En curso` y se crea la rama desde `main` (con `git checkout main` y `git pull`, ver "Ramas") antes de explorar o tocar código. El plan dice qué se hace, con qué archivos y cómo se prueba. Lo que necesita a la persona va a "Preguntas abiertas".
+1. **Plan.** Se toma la primera historia `Pendiente` de [`docs/backlog.md`](docs/backlog.md), se le da el número siguiente, se marca `En curso` y se crea la rama desde `main` (con `git checkout main` y `git pull`, ver "Ramas") antes de explorar o tocar código. El plan dice qué se hace, con qué archivos y cómo se prueba. Lo que necesita a la persona va a "Preguntas abiertas". El plan se guarda en `docs/plans/NNNN-<tema>.md` y se enlaza desde la historia del backlog.
 2. ✋ **La persona lee el plan y lo aprueba**, de forma explícita y sobre este plan.
 3. **Código.** Commits chicos, por contexto. Antes de mostrarlo: `dotnet build` y `dotnet test` en verde y prueba manual de los endpoints. Lo que cambió respecto del plan va a "Desvíos".
 4. ✋ **La persona lee el código, lo prueba y aprueba los commits.**
