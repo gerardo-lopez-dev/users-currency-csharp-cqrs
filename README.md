@@ -82,7 +82,7 @@ python3 scripts/e2e.py --batches 20                      # 20 archivos de 1.000 
 | GET | `/users` | Lista usuarios; `?isActive=true` o `false` filtra |
 | POST | `/users` | Crea un usuario |
 | GET | `/users/{id}` | Usuario por id |
-| PUT | `/users/{id}` | Actualiza `name`, `email` o `isActive` |
+| PUT | `/users/{id}` | Reemplaza `name`, `email` e `isActive` (los tres obligatorios) |
 | DELETE | `/users/{id}` | Borra el usuario y sus direcciones |
 | GET | `/users/{userId}/addresses` | Lista las direcciones del usuario |
 | POST | `/users/{userId}/addresses` | Crea una dirección |
