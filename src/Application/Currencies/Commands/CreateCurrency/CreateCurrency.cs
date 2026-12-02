@@ -26,12 +26,7 @@ public sealed class CreateCurrencyHandler(IDbContextFactory<AppDbContext> contex
             throw new ConflictException($"Ya existe la moneda {code}.");
         }
 
-        var currency = new Currency
-        {
-            Code = code,
-            Name = request.Name.Trim(),
-            RateToBase = request.RateToBase,
-        };
+        var currency = new Currency(code, request.Name.Trim(), request.RateToBase);
 
         db.Currencies.Add(currency);
         await db.SaveChangesAsync(cancellationToken);

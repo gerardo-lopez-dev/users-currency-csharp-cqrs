@@ -39,18 +39,5 @@ public static class DatabaseSeeder
     }
 
     private static Currency[] CreateCurrencies() =>
-        [
-            new()
-            {
-                Code = "PYG",
-                Name = "Guaraní paraguayo",
-                RateToBase = 1m,
-            },
-            new()
-            {
-                Code = "USD",
-                Name = "Dólar estadounidense",
-                RateToBase = 7300m,
-            },
-        ];
+        [new("PYG", "Guaraní paraguayo", 1m), new("USD", "Dólar estadounidense", 7300m)];
 }

@@ -2,11 +2,29 @@ namespace Domain;
 
 public sealed class Currency
 {
-    public int Id { get; set; }
+    private Currency() { }
 
-    public required string Code { get; set; }
+    public Currency(string code, string name, decimal rateToBase)
+    {
+        if (rateToBase <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(rateToBase),
+                rateToBase,
+                "La tasa contra la base debe ser mayor que cero."
+            );
+        }
 
-    public required string Name { get; set; }
+        Code = code;
+        Name = name;
+        RateToBase = rateToBase;
+    }
 
-    public decimal RateToBase { get; set; }
+    public int Id { get; private set; }
+
+    public string Code { get; private set; } = string.Empty;
+
+    public string Name { get; private set; } = string.Empty;
+
+    public decimal RateToBase { get; private set; }
 }
