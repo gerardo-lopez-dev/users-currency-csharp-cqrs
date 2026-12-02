@@ -2,7 +2,7 @@
 
 - **Historia:** como desarrollador quiero tests de integración sobre SQLite en un archivo temporal para que los tres obligatorios, el `401`, los errores, la cascada y el arranque sin la clave de prueba no dependan de una prueba manual.
 - **Rama:** `test/0006-add-integration-tests`, desde `main` (5c245f2).
-- **Estado:** para aprobar. El cierre (0006 → `Hecho`) va en el último commit, con el PR abierto y su propio sí.
+- **Estado:** aprobado el 2026-12-02; PR [#9](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/9).
 
 ## Decisiones ya tomadas
 
@@ -52,7 +52,7 @@
 
 ## Cómo se prueba
 
-- `dotnet build` sin warnings y `dotnet test` en verde (9/9: los 8 nuevos más health).
+- `dotnet build` sin warnings y `dotnet test` en verde (10/10: los 9 nuevos más health).
 - Cada test usa su propio archivo temporal; no toca `users-currency.db` ni deja archivos en el repo.
 
 ## Preguntas abiertas

@@ -19,17 +19,7 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 | 0003 | Reglas de ramas y backlog | [#4](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/4) | `docs/0003-add-branch-workflow` |
 | 0004 | Divisas y conversión ([plan](plans/0004-divisas-y-conversion.md)) | [#7](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/7) | `feat/0004-add-currencies` |
 | 0005 | Carga masiva de usuarios ([plan](plans/0005-carga-masiva.md)) | [#8](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/8) | `feat/0005-add-bulk-users` |
-
-## En curso
-
-### 0006. Tests de integración
-
-- **Tipo:** `Técnica`
-- **Historia:** como desarrollador quiero tests de integración sobre SQLite en un archivo temporal para que los tres obligatorios, el `401`, los errores, la cascada y el arranque sin la clave de prueba no dependan de una prueba manual.
-- **Alcance:** `WebApplicationFactory` con base temporal; 8 tests nuevos: usuarios, direcciones con cascada, divisas, conversión, carga masiva, `401`, `400`/`404`/`409` y arranque fuera de Development con la clave de prueba.
-- **Criterios:** el `413` y el `429` quedan en la prueba manual: `TestServer` no aplica el límite de Kestrel ni reproduce la concurrencia real.
-- **Plan:** [`plans/0006-tests-de-integracion.md`](plans/0006-tests-de-integracion.md).
-- **Estado:** `En curso`, en `test/0006-add-integration-tests`.
+| 0006 | Tests de integración ([plan](plans/0006-tests-de-integracion.md)) | [#9](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/9) | `test/0006-add-integration-tests` |
 
 ## Pendiente
 
