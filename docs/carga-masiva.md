@@ -41,7 +41,7 @@ La respuesta es `200` con el resultado por ítem:
 7. **Escritura en paralelo.** Los que quedaron se procesan con `Parallel.ForEachAsync`, `MaxDegreeOfParallelism = Environment.ProcessorCount`. Cada ítem pide **su propio** `DbContext` a `IDbContextFactory`, crea la entidad, hashea la contraseña si vino y hace un `SaveChangesAsync`. Si el `DbUpdateException` es una violación del índice único (código 19 de SQLite) se informa como email duplicado; cualquier otro error de base o excepción se registra con `ILogger` y se informa con el tipo de error.
 8. **Resultado.** Se juntan los fallos por posición, se cuentan los creados y se ordenan los errores por `index`.
 
-Las escrituras quedan en fila: SQLite admite un solo escritor. El paralelismo real está en la validación, el hash y el armado, no en el `INSERT`.
+Las escrituras quedan en fila: SQLite admite un solo escritor. El paralelismo está en el hash y el guardado, que es donde se va el tiempo; la validación es secuencial porque es barata.
 
 ## Los topes
 
