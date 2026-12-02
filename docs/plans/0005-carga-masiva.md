@@ -2,7 +2,7 @@
 
 - **Historia:** como cliente quiero crear muchos usuarios en un solo pedido y saber cuáles fallaron y por qué.
 - **Rama:** `feat/0005-add-bulk-users`, desde `main` (7ed5eb9).
-- **Estado:** para aprobar. El cierre (0005 → `Hecho`) va en el último commit, con el PR abierto y su propio sí.
+- **Estado:** aprobado el 2026-12-02; PR [#8](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/8).
 
 ## Decisiones ya tomadas
 
@@ -57,4 +57,4 @@
 
 ## Desvíos
 
-_(Se completa al mostrar el código.)_
+- El `413` no lo traduce nuestro handler: Kestrel ya responde con Problem Details propio (`type`, `title`, `status`). El caso `413` de `GlobalExceptionHandler` queda como respaldo; el `400` de JSON roto sí lo usa.
