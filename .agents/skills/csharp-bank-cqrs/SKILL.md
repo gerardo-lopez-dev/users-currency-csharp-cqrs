@@ -94,4 +94,4 @@ Carpetas fijas que pide el enunciado: `Application/Users/Commands|Queries`, `App
 
 ## Estado actual
 
-Repo con skills, codebase-memory y esqueleto en verde: `dotnet build` y `dotnet test` pasan (1 test de humo), y `/health`, `/openapi/v1.json` y `/swagger` responden con el SDK 10.0.115. El próximo paso es usuarios: CRUD, API key, FluentValidation y Problem Details.
+Repo con skills, codebase-memory, esqueleto, usuarios (U1–U5) y direcciones (D1–D4) en verde: `dotnet build` y `dotnet test` pasan (1 test de humo), y `/health`, `/openapi/v1.json` y `/swagger` responden con el SDK 10.0.115. El próximo paso es divisas: `GET`/`POST /currencies` y `POST /currency/convert` con `Task.WhenAll`.
