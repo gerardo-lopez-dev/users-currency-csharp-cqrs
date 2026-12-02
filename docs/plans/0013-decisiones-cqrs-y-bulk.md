@@ -1,13 +1,13 @@
 # Plan — 0013: Decisiones, CQRS y carga masiva documentados
 
 - **Tipo:** `Técnica`.
-- **Historia:** como evaluador quiero entender por qué se decidió cada cosa, cómo funcionan el CQRS y la carga masiva, y qué parte hizo la IA, sin leer el código ni el padre.
+- **Historia:** como evaluador quiero entender por qué se decidió cada cosa, cómo funcionan el CQRS y la carga masiva, y qué parte hizo la IA, sin leer el código.
 - **Rama:** `docs/0013-add-decision-docs`, desde `main` (`a39cdf7`).
 - **Estado:** propuesto el 2026-12-02; espera aprobación.
 
 ## Contexto
 
-El README explica el qué; el porqué está repartido entre la ficha, el resumen y los planes del padre, que no se publican con el repo. Las dos piezas que más pesan en la evaluación —CQRS y carga masiva— no tienen un documento propio, y el README no aclara que se trabajó con asistencia de IA y que las decisiones las tomó la persona.
+El README explica el qué; el porqué está repartido entre la ficha, el resumen y los planes, material que no se publica con el repo. Las dos piezas que más pesan en la evaluación —CQRS y carga masiva— no tienen un documento propio, y el README no aclara que se trabajó con asistencia de IA y que las decisiones las tomó la persona.
 
 ## Qué se hace
 
