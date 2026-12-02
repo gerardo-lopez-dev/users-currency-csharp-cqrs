@@ -130,6 +130,7 @@ curl -X POST http://localhost:5000/users/bulk \
 - [docs/alternativas.md](docs/alternativas.md): lo que se evaluó y no se hizo.
 - [docs/referencias.md](docs/referencias.md): la bibliografía citada.
 - [docs/prueba-manual.md](docs/prueba-manual.md): la prueba paso a paso con `curl`.
+- [docs/defensa-oral.md](docs/defensa-oral.md): las respuestas cortas para la defensa.
 - [docs/backlog.md](docs/backlog.md) y [docs/plans/](docs/plans/): las historias y el plan de cada una.
 - [docs/README.md](docs/README.md): el índice de la carpeta.
 

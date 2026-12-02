@@ -14,6 +14,7 @@ Qué hay en `docs/` y cuándo leer cada cosa.
 | [Alternativas](alternativas.md) | Lo que se evaluó y no se hizo, con el motivo. |
 | [Referencias](referencias.md) | La bibliografía citada en las decisiones. |
 | [Prueba manual](prueba-manual.md) | La prueba paso a paso con `curl`, incluida la carga masiva y los topes. |
+| [Defensa oral](defensa-oral.md) | Respuestas cortas para las preguntas de la evaluación. |
 
 ## Orden sugerido
 
