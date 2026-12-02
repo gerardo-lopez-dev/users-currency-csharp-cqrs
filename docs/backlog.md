@@ -21,16 +21,8 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 | 0005 | Carga masiva de usuarios ([plan](plans/0005-carga-masiva.md)) | [#8](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/8) | `feat/0005-add-bulk-users` |
 | 0006 | Tests de integración ([plan](plans/0006-tests-de-integracion.md)) | [#9](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/9) | `test/0006-add-integration-tests` |
 | 0007 | README de entrega ([plan](plans/0007-readme-de-entrega.md)) | [#10](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/10) | `docs/0007-add-readme` |
+| 0008 | Compose, health real y CI ([plan](plans/0008-compose-health-ci.md)) | [#11](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/11) | `feat/0008-add-compose-health-ci` |
 
-## En curso
-
-### 0008. Compose, health real y CI
-
-- **Tipo:** `Técnica`
-- **Historia:** como evaluador quiero levantar la API sin el SDK de .NET y ver que el CI corre el build y los tests.
-- **Alcance:** `Dockerfile`, `compose.yaml` con volumen para el archivo SQLite y la API key por `.env`, `/health` con `MapHealthChecks` y healthcheck del contenedor, y GitHub Actions con `dotnet build` y `dotnet test`.
-- **Plan:** [`plans/0008-compose-health-ci.md`](plans/0008-compose-health-ci.md).
-- **Estado:** `En curso`, en `feat/0008-add-compose-health-ci`.
 
 ## Decisiones abiertas
 

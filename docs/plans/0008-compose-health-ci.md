@@ -2,7 +2,7 @@
 
 - **Historia:** como evaluador quiero levantar la API sin el SDK de .NET y ver que el CI corre el build y los tests.
 - **Rama:** `feat/0008-add-compose-health-ci`, desde `main` (eede061).
-- **Estado:** para aprobar. El cierre (0008 → `Hecho`) va en el último commit, con el PR abierto y su propio sí.
+- **Estado:** aprobado el 2026-12-02; PR [#11](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/11).
 
 ## Decisiones ya tomadas
 
@@ -55,3 +55,8 @@
 ## Preguntas abiertas
 
 Ninguna. Nota: `curl` entra a la imagen solo para el healthcheck; es más claro que armarlo con `/dev/tcp` y no cambia la app.
+
+## Desvíos
+
+- El chequeo quedó en `src/Api/Health/DatabaseHealthCheck.cs` y no en `Infrastructure`: el proyecto de clase no referencia las abstracciones de health de ASP.NET y no se sumó un paquete solo para eso.
+- El compose expone `${API_PORT:-8080}` en vez de `8080` fijo: el 8080 de esta máquina ya estaba ocupado por otro servicio. El puerto por omisión sigue siendo 8080.
