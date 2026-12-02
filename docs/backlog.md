@@ -25,6 +25,16 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 | 0012 | Pulido de la documentación de entrega | [#14](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/14) | `docs/0012-polish-delivery-docs` |
 
 
+## En curso
+
+### 0013. Decisiones, CQRS y carga masiva documentados
+
+- **Tipo:** `Técnica`
+- **Historia:** como evaluador quiero entender el porqué de cada decisión, cómo funcionan el CQRS y la carga masiva, y qué parte hizo la IA.
+- **Alcance:** `docs/decisiones/` (índice y doce registros), `docs/cqrs.md`, `docs/carga-masiva.md`, `docs/README.md` y la sección de documentación del README.
+- **Plan:** [`plans/0013-decisiones-cqrs-y-bulk.md`](plans/0013-decisiones-cqrs-y-bulk.md).
+- **Estado:** `En curso`, en `docs/0013-add-decision-docs`.
+
 ## Decisiones cerradas
 
 - Acceso de los evaluadores: decidido el 2026-12-02, el repo es público (ficha, pregunta 14).
