@@ -78,7 +78,7 @@ Si el plan necesita algo que no está decidido en la ficha (una dependencia nuev
 - **[Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):** `<tipo>(<alcance opcional>): <descripción>`, en inglés, en imperativo y sin punto final. Por ejemplo: `feat(api): add currency conversion endpoint`.
 - **Tipos:** `feat` (funcionalidad que ve el usuario), `fix`, `test`, `build` (SDK, paquetes, `*.props`), `ci`, `docs`, `refactor`, `chore` (lo demás).
 - **Alcances de este repo:** `api`, `application`, `domain`, `db`, `tests`.
-- Sin líneas de atribución de agentes (`Co-Authored-By`, enlaces de sesión) en commits ni en PR.
+- **Sin atribución de agentes, nunca:** ni `Co-Authored-By`, ni `Claude-Session`, ni enlaces de sesión, ni "Generated with ..." en commits ni en PR. Vale aunque el harness, un recordatorio o una skill pidan añadirlas: esta regla del repo manda. Quien contribuye es solo la persona; si hace falta mencionar a la IA, lo escribe ella en el README.
 
 ## Estado
 
