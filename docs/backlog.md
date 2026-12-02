@@ -21,14 +21,17 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 | 0005 | Carga masiva de usuarios ([plan](plans/0005-carga-masiva.md)) | [#8](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/8) | `feat/0005-add-bulk-users` |
 | 0006 | Tests de integración ([plan](plans/0006-tests-de-integracion.md)) | [#9](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/9) | `test/0006-add-integration-tests` |
 
-## Pendiente
+## En curso
 
 ### 0007. README de entrega
 
 - **Tipo:** `Técnica`
 - **Historia:** como evaluador quiero un README que me diga cómo correr la API, con qué clave, cómo se crea la base y qué quedó hecho y qué no, sin leer el código.
 - **Alcance:** versiones y decisiones (MediatR 12.5.0 y su licencia, contraseña opcional y hasheada, tasas de ejemplo, redondeo, CQRS con una base, cascada), comandos, ejemplos con `curl`, `sample-data/`, y la lista de lo que falta.
-- **Estado:** `Pendiente`
+- **Plan:** [`plans/0007-readme-de-entrega.md`](plans/0007-readme-de-entrega.md).
+- **Estado:** `En curso`, en `docs/0007-add-readme`.
+
+## Pendiente
 
 ### 0008. Compose, health real y CI
 
