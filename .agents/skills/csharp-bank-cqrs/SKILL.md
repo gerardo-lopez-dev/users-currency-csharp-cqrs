@@ -15,7 +15,7 @@ Leé esto antes de tocar código. Las rutas son absolutas de esta máquina; si e
 2. [Resumen](/mnt/things/projects/backend-foundations/proyectos/prueba-usuarios-divisas/repos/users-currency-csharp-cqrs/resumen.md) — todo en un documento.
 3. [README del proyecto](/mnt/things/projects/backend-foundations/proyectos/prueba-usuarios-divisas/README.md) — enunciado resumido.
 4. [Contrato](/mnt/things/projects/backend-foundations/proyectos/prueba-usuarios-divisas/contract/openapi.yaml) — OpenAPI escrito antes del código.
-5. [Enunciado completo](/mnt/things/projects/users-currency-csharp-cqrs/docs/enunciado.pdf) — PDF local, 5 páginas.
+5. [Enunciado completo](docs/enunciado.pdf) — PDF local, no versionado, 5 páginas.
 
 Si el resumen y la ficha no coinciden, manda la ficha.
 

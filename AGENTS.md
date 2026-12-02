@@ -12,7 +12,7 @@ API REST en .NET 10 con Minimal API, CQRS, EF Core sobre SQLite y `IDbContextFac
 - **Resumen:** `.../users-currency-csharp-cqrs/resumen.md`
 - **Enunciado resumido:** `/mnt/things/projects/backend-foundations/proyectos/prueba-usuarios-divisas/README.md`
 - **Contrato:** `/mnt/things/projects/backend-foundations/proyectos/prueba-usuarios-divisas/contract/openapi.yaml`
-- **Enunciado completo:** `docs/enunciado.pdf` (en este repo).
+- **Enunciado completo:** `docs/enunciado.pdf` (solo local, no se versiona).
 - **Backlog:** [`docs/backlog.md`](docs/backlog.md) — qué falta, en qué orden y con qué número.
 
 Si algo no coincide, manda la ficha.
