@@ -16,7 +16,9 @@ var connectionString = SqliteConnectionStringResolver.Resolve(
         ?? throw new InvalidOperationException("Falta ConnectionStrings:Default.")
 );
 
-builder.Services.AddDbContextFactory<AppDbContext>(options => options.UseSqlite(connectionString));
+builder.Services.AddDbContextFactory<AppDbContext>(options =>
+    DatabaseSeeder.Configure(options.UseSqlite(connectionString))
+);
 builder.Services.AddSingleton(new AppReadDbContextFactory(connectionString));
 
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
@@ -69,6 +71,7 @@ app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 var api = app.MapGroup(string.Empty).AddEndpointFilter<ApiKeyFilter>();
 api.MapUserEndpoints();
 api.MapAddressEndpoints();
+api.MapCurrencyEndpoints();
 
 app.Run();
 
