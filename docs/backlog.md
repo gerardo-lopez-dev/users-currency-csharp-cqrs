@@ -22,6 +22,7 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 | 0006 | Tests de integración ([plan](plans/0006-tests-de-integracion.md)) | [#9](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/9) | `test/0006-add-integration-tests` |
 | 0007 | README de entrega ([plan](plans/0007-readme-de-entrega.md)) | [#10](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/10) | `docs/0007-add-readme` |
 | 0008 | Compose, health real y CI ([plan](plans/0008-compose-health-ci.md)) | [#11](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/11) | `feat/0008-add-compose-health-ci` |
+| 0012 | Pulido de la documentación de entrega | [#14](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/14) | `docs/0012-polish-delivery-docs` |
 
 
 ## Decisiones cerradas
