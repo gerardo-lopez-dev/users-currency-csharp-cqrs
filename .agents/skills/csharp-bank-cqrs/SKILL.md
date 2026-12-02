@@ -23,14 +23,14 @@ Si el resumen y la ficha no coinciden, manda la ficha.
 
 | Pieza | Elegido |
 |---|---|
-| Lenguaje | C# 14 sobre .NET 10 (LTS); SDK exacto `TBD` |
+| Lenguaje | C# 14 sobre .NET 10 (LTS); SDK 10.0.115 (`global.json`) |
 | Framework | ASP.NET Core con Minimal API |
 | Base | SQLite en archivo, con WAL |
-| Acceso a datos | EF Core 10 con `AddDbContextFactory` |
-| CQRS | MediatR; versión `TBD` (licencia doble desde 2025) |
-| Validación | FluentValidation; versión `TBD` |
-| Documentación | Swagger UI; paquete `TBD` |
-| Tests | xUnit + `WebApplicationFactory`, SQLite en archivo temporal |
+| Acceso a datos | EF Core 10.0.15 con `AddDbContextFactory` |
+| CQRS | MediatR 12.5.0 (última Apache-2.0; la 13 es licencia dual) |
+| Validación | FluentValidation 12.2.0 |
+| Documentación | OpenAPI nativo (`Microsoft.AspNetCore.OpenApi` 10.0.15) y Swagger UI (`Swashbuckle.AspNetCore.SwaggerUI` 10.0.1) |
+| Tests | xUnit v3 4.0.3 + `WebApplicationFactory`, SQLite en archivo temporal |
 | Entrega | dotnet CLI; `Dockerfile` y `compose.yaml` después de lo obligatorio |
 
 ## Arquitectura interna
@@ -56,22 +56,23 @@ Carpetas fijas que pide el enunciado: `Application/Users/Commands|Queries`, `App
 ## Decisiones ya tomadas (no reabrir sin motivo)
 
 - Una sola base SQLite, con dos contextos sobre el mismo archivo: escritura normal y lectura en `Mode=ReadOnly`, sin tracking, proyectando a DTOs.
-- Carga masiva síncrona, con resultado parcial por ítem y `200`; `400` si el pedido entero es inválido, `413` por tamaño, `429` si el endpoint está lleno. Topes `TBD`.
+- Carga masiva síncrona, con resultado parcial por ítem y `200`; `400` si el pedido entero es inválido, `413` por tamaño, `429` si el endpoint está lleno. Topes: cuerpo 5 MB, 1.000 ítems y una carga a la vez.
 - API key: clave de prueba en `appsettings.json`; la real por `ApiKey__Value`; comparación con `CryptographicOperations.FixedTimeEquals`; `401` si falta o no coincide.
 - Contraseña opcional; si viene, `PasswordHasher<T>` con 210.000 iteraciones; nunca se devuelve.
 - Borrado de usuario en cascada; sin borrado lógico.
 - Problem Details; `400` para validación, `201` con `Location` al crear, `200` al modificar/convertir, `204` al borrar.
 - Migraciones al arrancar solo en Development; siembra con `UseSeeding`; PYG (tasa 1) y USD (tasa 7300 de ejemplo).
 - Rutas `/currencies` y `/currency/convert` tal cual el enunciado.
-- Tests: 6 a 8 de integración sobre los tres obligatorios, el `401`, los errores, la cascada y el arranque con la clave de prueba fuera de Development.
+- Tests: 10 de integración sobre los tres obligatorios, el `401`, los errores, la cascada y el arranque con la clave de prueba fuera de Development.
 
-## Lo que falta decidir
+## Decisiones cerradas (2026-12-02)
 
-- Versiones exactas: SDK de .NET, MediatR, FluentValidation y Swagger UI.
-- Topes de la carga masiva: tamaño del cuerpo, cantidad de ítems y concurrencia.
-- Redondeo de `convertedAmount`: cuántos decimales y con qué regla.
-- Si la siembra crea un usuario de ejemplo con dirección.
-- Acceso de los evaluadores: se decide al entregar.
+- Versiones: SDK 10.0.115, MediatR 12.5.0, FluentValidation 12.2.0, EF Core 10.0.15 y xUnit v3 4.0.3.
+- Topes de la carga masiva: cuerpo 5 MB (`413`), 1.000 ítems (`400`) y una carga a la vez (`429`).
+- Redondeo de `convertedAmount`: dos decimales con `MidpointRounding.AwayFromZero` y sin ceros finales.
+- Siembra: PYG (tasa 1) y USD (tasa 7300); sin usuario de ejemplo.
+- Acceso de los evaluadores: el repo es público (ficha, pregunta 14).
+- Estado: la entrega está completa; no queda nada abierto.
 
 ## Orden de trabajo
 
@@ -94,4 +95,4 @@ Carpetas fijas que pide el enunciado: `Application/Users/Commands|Queries`, `App
 
 ## Estado actual
 
-Repo con skills, codebase-memory, esqueleto, usuarios (U1–U5) y direcciones (D1–D4) en verde: `dotnet build` y `dotnet test` pasan (1 test de humo), y `/health`, `/openapi/v1.json` y `/swagger` responden con el SDK 10.0.115. El próximo paso es divisas: `GET`/`POST /currencies` y `POST /currency/convert` con `Task.WhenAll`.
+Repo completo y en verde: usuarios (U1–U5), direcciones (D1–D4), divisas (C1–C3), carga masiva, tests de integración (10/10), README de entrega, compose con health y CI. `dotnet build` sin warnings y `dotnet test` 10/10. La entrega está completa; no queda nada abierto (repo público, ficha pregunta 14).

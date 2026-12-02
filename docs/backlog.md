@@ -24,6 +24,6 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 | 0008 | Compose, health real y CI ([plan](plans/0008-compose-health-ci.md)) | [#11](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/11) | `feat/0008-add-compose-health-ci` |
 
 
-## Decisiones abiertas
+## Decisiones cerradas
 
-- Acceso de los evaluadores: al entregar.
+- Acceso de los evaluadores: decidido el 2026-12-02, el repo es público (ficha, pregunta 14).

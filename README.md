@@ -2,7 +2,7 @@
 
 API REST en .NET 10 para usuarios, direcciones y divisas: CRUD de usuarios, direcciones con borrado en cascada, monedas y conversión, y carga masiva de usuarios. Minimal API, CQRS con MediatR, EF Core sobre SQLite e `IDbContextFactory`.
 
-Es la resolución de la prueba técnica de banco; el enunciado completo no se publica en el repo.
+Es la resolución de la prueba técnica de banco: el repositorio es público y el enunciado completo no se publica en él.
 
 ## Requisitos
 
@@ -123,6 +123,7 @@ El cuerpo de la carga masiva es el del enunciado (`{ "users": [ ... ] }`); `samp
 - **CQRS con una base.** SQLite en un archivo y WAL. Dos contextos sobre el mismo archivo: el de escritura para los comandos y uno de lectura (`Mode=ReadOnly`, sin tracking) para las consultas. Al ser el mismo archivo no hay nada que sincronizar. En la carga masiva las escrituras van en fila; el paralelo real está en la validación y el hash.
 - **Cascada.** Una dirección es composición del usuario; al borrar el usuario se borran sus direcciones (FK con `ON DELETE CASCADE`).
 - **Carga masiva.** Síncrona (la respuesta trae cuántos se crearon y cuáles fallaron), con `Parallel.ForEachAsync`, un `DbContext` de la fábrica por ítem y resultado por ítem. Topes configurables en la sección `Bulk` de `appsettings.json`: cuerpo 5 MB (`413`), 1.000 ítems (`400`) y una carga a la vez (`429`). Los emails repetidos dentro del lote y los que ya existen van a fallidos; el índice único del email es la última garantía.
+- **Contrato.** Se comparó el `openapi/v1.json` generado con el `contract/openapi.yaml` del padre (2026-12-02): coinciden las rutas y los métodos, salvo `/health`, que el health check no publica. El documento generado describe los cuerpos con esquemas, pero no declara los códigos de estado: todos figuran como `200`. Para las respuestas, la referencia es el contrato.
 - **API key.** La de prueba va en `appsettings.json`; la real, por `ApiKey__Value`; comparación en tiempo constante.
 
 ## Qué quedó hecho
@@ -137,8 +138,6 @@ El cuerpo de la carga masiva es el del enunciado (`{ "users": [ ... ] }`); `samp
 ## Qué falta
 
 - **`413` y `429`:** cubiertos por prueba manual, no por los tests de integración (el `TestServer` no aplica el límite de Kestrel ni reproduce la concurrencia real).
-- **Acceso de los evaluadores:** se define al entregar.
-- **Contrato:** falta comparar el `openapi/v1.json` generado contra el `contract/openapi.yaml` del padre.
 - **Carga masiva asíncrona:** el siguiente paso natural si los lotes crecen (responder `202` con un id, procesar con un worker y consultar con `GET /users/bulk/{id}`).
 
 ## Estructura
@@ -150,5 +149,5 @@ src/Infrastructure/    siembra y puesta a punto de la base
 src/Api/               endpoints, filtro de la API key y Program.cs
 tests/Api.Tests/       tests de integración (xUnit v3)
 sample-data/           JSON de prueba de la carga masiva
-docs/                  enunciado, backlog y planes
+docs/                  backlog, planes y el PDF del enunciado (local, sin versionar)
 ```
