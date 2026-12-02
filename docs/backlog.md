@@ -27,7 +27,8 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 - **Alcance:** `Currency` con `code` único, `name` y `rateToBase > 0`; migración `AddCurrencies`; `GET` y `POST /currencies`; `POST /currency/convert` con las dos monedas buscadas en paralelo (`Task.WhenAll`); siembra de PYG (tasa 1) y USD (tasa 7300) por `UseSeeding`/`UseAsyncSeeding`.
 - **Criterios:** C1 a C3 del enunciado. `convertedAmount` se redondea a dos decimales con `MidpointRounding.AwayFromZero` y sin ceros finales, para que el ejemplo 100 USD → 730000 PYG salga como `730000`.
 - **Decisiones:** ficha, preguntas 9 y 18.
-- **Estado:** `En curso`, en `feat/0004-add-currencies` (el 0002 ya está en `main`). El código está escrito y probado a mano, pero todavía sin commits.
+- **Plan:** [`plans/0004-divisas-y-conversion.md`](plans/0004-divisas-y-conversion.md).
+- **Estado:** `En curso`, en `feat/0004-add-currencies` (rama nueva desde `main`). El intento del PR #5 quedó cerrado sin merge; su código se reaplica como base después de aprobar el plan.
 
 ## Pendiente
 
