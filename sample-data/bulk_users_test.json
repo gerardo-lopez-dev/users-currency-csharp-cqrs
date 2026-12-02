@@ -1,0 +1,8 @@
+{
+  "users": [
+    { "name": "Ana Gómez", "email": "ana.gomez@test.com", "password": "Password123!" },
+    { "name": "Luis Duarte", "email": "luis.duarte@test.com", "password": "Password123!" },
+    { "name": "Marta Silva", "email": "marta.silva@test.com", "password": "Password123!" },
+    { "name": "Carlos Ríos", "email": "carlos.rios@test.com", "password": "Password123!" }
+  ]
+}
