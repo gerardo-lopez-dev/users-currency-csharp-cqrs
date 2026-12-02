@@ -1,7 +1,9 @@
+using Application.Common;
 using Application.Common.Exceptions;
 using FluentValidation;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Api.Errors;
 
@@ -32,6 +34,12 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
                 StatusCodes.Status409Conflict,
                 "Conflict",
                 conflict.Message,
+                (Dictionary<string, string[]>?)null
+            ),
+            DbUpdateException update when SqliteErrors.IsUniqueViolation(update) => (
+                StatusCodes.Status409Conflict,
+                "Conflict",
+                "Ya existe un registro con ese valor único.",
                 (Dictionary<string, string[]>?)null
             ),
             BadHttpRequestException badRequest => (
