@@ -1,0 +1,24 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: users-currency-csharp-cqrs:local
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ApiKey__Value: ${API_KEY:?Definí API_KEY en el .env}
+      ConnectionStrings__Default: "Data Source=/app/data/users-currency.db"
+    ports:
+      - "${API_PORT:-8080}:8080"
+    volumes:
+      - api-data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  api-data:
