@@ -34,6 +34,16 @@ public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logge
                 conflict.Message,
                 (Dictionary<string, string[]>?)null
             ),
+            BadHttpRequestException badRequest => (
+                badRequest.StatusCode,
+                badRequest.StatusCode == StatusCodes.Status413PayloadTooLarge
+                    ? "Payload Too Large"
+                    : "Bad Request",
+                badRequest.StatusCode == StatusCodes.Status413PayloadTooLarge
+                    ? "El cuerpo del pedido supera el tamaño permitido."
+                    : "El cuerpo del pedido no es válido.",
+                (Dictionary<string, string[]>?)null
+            ),
             _ => (0, string.Empty, string.Empty, (Dictionary<string, string[]>?)null),
         };
 

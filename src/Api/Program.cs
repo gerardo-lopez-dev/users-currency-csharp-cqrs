@@ -1,12 +1,15 @@
+using System.Threading.RateLimiting;
 using Api.Endpoints;
 using Api.Errors;
 using Api.Filters;
 using Application;
 using Application.Common.Behaviors;
+using Application.Users;
 using Domain;
 using FluentValidation;
 using Infrastructure;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -31,6 +34,44 @@ builder.Services.AddMediatR(configuration =>
 });
 builder.Services.AddValidatorsFromAssemblyContaining<AppDbContext>();
 
+var bulkOptions = builder.Configuration.GetSection("Bulk").Get<BulkOptions>() ?? new BulkOptions();
+builder.Services.Configure<BulkOptions>(builder.Configuration.GetSection("Bulk"));
+
+builder.WebHost.ConfigureKestrel(options =>
+    options.Limits.MaxRequestBodySize = bulkOptions.MaxBodyBytes
+);
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    options.AddConcurrencyLimiter("bulk", limiter =>
+    {
+        limiter.PermitLimit = Math.Max(1, bulkOptions.MaxConcurrentRequests);
+        limiter.QueueLimit = 0;
+        limiter.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+    });
+
+    options.OnRejected = async (context, cancellationToken) =>
+    {
+        context.HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+
+        await context.HttpContext.Response.WriteAsJsonAsync(
+            new
+            {
+                type = "about:blank",
+                title = "Too Many Requests",
+                status = StatusCodes.Status429TooManyRequests,
+                detail = "Ya hay una carga masiva en curso.",
+                instance = context.HttpContext.Request.Path.Value,
+            },
+            options: null,
+            contentType: "application/problem+json",
+            cancellationToken
+        );
+    };
+});
+
 builder.Services.AddSingleton<DatabaseInitializer>();
 
 builder.Services.AddProblemDetails();
@@ -52,6 +93,7 @@ if (
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+app.UseRateLimiter();
 
 if (app.Environment.IsDevelopment())
 {
