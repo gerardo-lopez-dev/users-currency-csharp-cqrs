@@ -29,7 +29,7 @@ Verificados el 2026-12-02 con el SDK 10.0.115:
 - Build: `dotnet build`
 - Tests: `dotnet test`
 - Run: `dotnet run --project src/Api`
-- Migraciones: `dotnet ef ...` (`TBD`)
+- Migraciones: `dotnet ef database update --project src/Application --startup-project src/Api` (la base queda en `users-currency.db`, en la raíz del repo)
 
 ## Antes de tocar código
 
@@ -48,4 +48,4 @@ Verificados el 2026-12-02 con el SDK 10.0.115:
 
 ## Estado
 
-Skills instaladas, repo indexado en codebase-memory y esqueleto en verde: `dotnet build` y `dotnet test` pasan (1 test de humo), y `/health`, `/openapi/v1.json` y `/swagger` responden. Próximo paso: usuarios (CRUD, API key, FluentValidation, Problem Details).
+Skills instaladas, repo indexado en codebase-memory, esqueleto y usuarios (U1–U5) en verde. `dotnet build` y `dotnet test` pasan, y la API responde con API key. Próximo paso: direcciones (D1–D4).
