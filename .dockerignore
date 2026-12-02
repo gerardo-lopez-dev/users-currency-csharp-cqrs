@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/TestResults/
+.git/
+.gitignore
+.env
+*.db
+*.db-shm
+*.db-wal
+docs/
+tests/
+README.md
