@@ -36,9 +36,17 @@ public sealed class UpdateUserHandler(IDbContextFactory<AppDbContext> contextFac
             throw new ConflictException($"Ya existe un usuario con el email {email}.");
         }
 
-        user.Name = request.Name!.Trim();
-        user.Email = email;
-        user.IsActive = request.IsActive!.Value;
+        user.Rename(request.Name!.Trim());
+        user.ChangeEmail(email);
+
+        if (request.IsActive!.Value)
+        {
+            user.Activate();
+        }
+        else
+        {
+            user.Deactivate();
+        }
 
         await db.SaveChangesAsync(cancellationToken);
 

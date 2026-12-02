@@ -125,11 +125,11 @@ public sealed class BulkCreateUsersHandler(
                 {
                     await using var db = await contextFactory.CreateDbContextAsync(token);
 
-                    var user = new User { Name = item.Name.Trim(), Email = email };
+                    var user = User.Create(item.Name.Trim(), email);
 
                     if (!string.IsNullOrWhiteSpace(item.Password))
                     {
-                        user.PasswordHash = passwordHasher.HashPassword(user, item.Password);
+                        user.SetPasswordHash(passwordHasher.HashPassword(user, item.Password));
                     }
 
                     db.Users.Add(user);

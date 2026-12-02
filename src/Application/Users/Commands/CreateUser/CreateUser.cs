@@ -29,11 +29,11 @@ public sealed class CreateUserHandler(
             throw new ConflictException($"Ya existe un usuario con el email {email}.");
         }
 
-        var user = new User { Name = request.Name.Trim(), Email = email };
+        var user = User.Create(request.Name.Trim(), email);
 
         if (!string.IsNullOrWhiteSpace(request.Password))
         {
-            user.PasswordHash = passwordHasher.HashPassword(user, request.Password);
+            user.SetPasswordHash(passwordHasher.HashPassword(user, request.Password));
         }
 
         db.Users.Add(user);

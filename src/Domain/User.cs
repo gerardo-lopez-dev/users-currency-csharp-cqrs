@@ -2,13 +2,27 @@ namespace Domain;
 
 public sealed class User
 {
-    public int Id { get; set; }
+    private User() { }
 
-    public required string Name { get; set; }
+    public int Id { get; private set; }
 
-    public required string Email { get; set; }
+    public string Name { get; private set; } = string.Empty;
 
-    public bool IsActive { get; set; } = true;
+    public string Email { get; private set; } = string.Empty;
 
-    public string? PasswordHash { get; set; }
+    public bool IsActive { get; private set; } = true;
+
+    public string? PasswordHash { get; private set; }
+
+    public static User Create(string name, string email) => new() { Name = name, Email = email };
+
+    public void Rename(string name) => Name = name;
+
+    public void ChangeEmail(string email) => Email = email;
+
+    public void Activate() => IsActive = true;
+
+    public void Deactivate() => IsActive = false;
+
+    public void SetPasswordHash(string? passwordHash) => PasswordHash = passwordHash;
 }
