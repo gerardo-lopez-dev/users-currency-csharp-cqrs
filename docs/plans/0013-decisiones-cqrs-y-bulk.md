@@ -3,7 +3,7 @@
 - **Tipo:** `Técnica`.
 - **Historia:** como evaluador quiero entender por qué se decidió cada cosa, cómo funcionan el CQRS y la carga masiva, y qué parte hizo la IA, sin leer el código.
 - **Rama:** `docs/0013-add-decision-docs`, desde `main` (`a39cdf7`).
-- **Estado:** propuesto el 2026-12-02; espera aprobación.
+- **Estado:** Hecho; PR [#15](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/15).
 
 ## Contexto
 
