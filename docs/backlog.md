@@ -23,17 +23,8 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 | 0007 | README de entrega ([plan](plans/0007-readme-de-entrega.md)) | [#10](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/10) | `docs/0007-add-readme` |
 | 0008 | Compose, health real y CI ([plan](plans/0008-compose-health-ci.md)) | [#11](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/11) | `feat/0008-add-compose-health-ci` |
 | 0012 | Pulido de la documentación de entrega | [#14](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/14) | `docs/0012-polish-delivery-docs` |
+| 0013 | Decisiones, CQRS y carga masiva documentados ([plan](plans/0013-decisiones-cqrs-y-bulk.md)) | [#15](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/15) | `docs/0013-add-decision-docs` |
 
-
-## En curso
-
-### 0013. Decisiones, CQRS y carga masiva documentados
-
-- **Tipo:** `Técnica`
-- **Historia:** como evaluador quiero entender el porqué de cada decisión, cómo funcionan el CQRS y la carga masiva, y qué parte hizo la IA.
-- **Alcance:** `docs/decisiones/` (índice y doce registros), `docs/cqrs.md`, `docs/carga-masiva.md`, `docs/README.md` y la sección de documentación del README.
-- **Plan:** [`plans/0013-decisiones-cqrs-y-bulk.md`](plans/0013-decisiones-cqrs-y-bulk.md).
-- **Estado:** `En curso`, en `docs/0013-add-decision-docs`.
 
 ## Decisiones cerradas
 
