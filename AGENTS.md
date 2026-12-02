@@ -48,4 +48,4 @@ Verificados el 2026-12-02 con el SDK 10.0.115:
 
 ## Estado
 
-Skills instaladas, repo indexado en codebase-memory, esqueleto y usuarios (U1–U5) en verde. `dotnet build` y `dotnet test` pasan, y la API responde con API key. Próximo paso: direcciones (D1–D4).
+Skills instaladas, repo indexado en codebase-memory, esqueleto, usuarios (U1–U5) y direcciones (D1–D4) en verde. `dotnet build` y `dotnet test` pasan, y la API responde con API key. Próximo paso: divisas (C1–C3) y conversión con `Task.WhenAll`.
