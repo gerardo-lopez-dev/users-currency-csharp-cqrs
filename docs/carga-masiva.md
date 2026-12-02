@@ -38,7 +38,7 @@ La respuesta es `200` con el resultado por ítem:
 4. **Normalización.** El email se guarda como `Trim().ToLowerInvariant()`.
 5. **Duplicados dentro del lote.** Un `HashSet` recuerda los emails ya vistos; el segundo repetido falla con «Email repetido dentro del lote.».
 6. **Duplicados en la base.** Una sola consulta trae los emails que ya existen; los que están fallan con «Ya existe un usuario con el email …». El índice único del email queda como última garantía ante una carrera.
-7. **Escritura en paralelo.** Los que quedaron se procesan con `Parallel.ForEachAsync`, `MaxDegreeOfParallelism = Environment.ProcessorCount`. Cada ítem pide **su propio** `DbContext` a `IDbContextFactory`, crea la entidad, hashea la contraseña si vino y hace un `SaveChangesAsync`. Un `DbUpdateException` se informa como email duplicado; cualquier otra excepción, como «No se pudo crear el usuario …».
+7. **Escritura en paralelo.** Los que quedaron se procesan con `Parallel.ForEachAsync`, `MaxDegreeOfParallelism = Environment.ProcessorCount`. Cada ítem pide **su propio** `DbContext` a `IDbContextFactory`, crea la entidad, hashea la contraseña si vino y hace un `SaveChangesAsync`. Si el `DbUpdateException` es una violación del índice único (código 19 de SQLite) se informa como email duplicado; cualquier otro error de base o excepción se registra con `ILogger` y se informa con el tipo de error.
 8. **Resultado.** Se juntan los fallos por posición, se cuentan los creados y se ordenan los errores por `index`.
 
 Las escrituras quedan en fila: SQLite admite un solo escritor. El paralelismo real está en la validación, el hash y el armado, no en el `INSERT`.
