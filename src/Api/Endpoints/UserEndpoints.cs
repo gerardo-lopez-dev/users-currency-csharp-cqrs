@@ -1,4 +1,5 @@
 using Api.Contracts;
+using Application.Users.Commands.BulkCreateUsers;
 using Application.Users.Commands.CreateUser;
 using Application.Users.Commands.DeleteUser;
 using Application.Users.Commands.UpdateUser;
@@ -68,6 +69,29 @@ public static class UserEndpoints
                 return Results.Ok(user);
             }
         );
+
+        group
+            .MapPost(
+                "/users/bulk",
+                async (
+                    BulkCreateUsersRequest body,
+                    IMediator mediator,
+                    CancellationToken cancellationToken
+                ) =>
+                {
+                    var items = (body.Users ?? [])
+                        .Select(user => new BulkUserItem(user.Name, user.Email, user.Password))
+                        .ToList();
+
+                    var result = await mediator.Send(
+                        new BulkCreateUsersCommand(items),
+                        cancellationToken
+                    );
+
+                    return Results.Ok(result);
+                }
+            )
+            .RequireRateLimiting("bulk");
 
         group.MapDelete(
             "/users/{id:int}",
