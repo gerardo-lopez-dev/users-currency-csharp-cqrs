@@ -14,3 +14,6 @@ obj/
 .env
 .codebase-memory/
 TestResults/
+
+# Enunciado del banco: solo local
+docs/enunciado.pdf

@@ -2,7 +2,7 @@
 
 API REST en .NET 10 para usuarios, direcciones y divisas: CRUD de usuarios, direcciones con borrado en cascada, monedas y conversión, y carga masiva de usuarios. Minimal API, CQRS con MediatR, EF Core sobre SQLite e `IDbContextFactory`.
 
-Es la resolución de la prueba técnica de banco; el enunciado completo está en [`docs/enunciado.pdf`](docs/enunciado.pdf).
+Es la resolución de la prueba técnica de banco; el enunciado completo no se publica en el repo.
 
 ## Requisitos
 
