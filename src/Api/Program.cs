@@ -2,6 +2,7 @@ using System.Threading.RateLimiting;
 using Api.Endpoints;
 using Api.Errors;
 using Api.Filters;
+using Api.Health;
 using Application;
 using Application.Common.Behaviors;
 using Application.Users;
@@ -74,6 +75,8 @@ builder.Services.AddRateLimiter(options =>
 
 builder.Services.AddSingleton<DatabaseInitializer>();
 
+builder.Services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database");
+
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddOpenApi();
@@ -108,7 +111,7 @@ app.UseSwaggerUI(options =>
     options.RoutePrefix = "swagger";
 });
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.MapHealthChecks("/health");
 
 var api = app.MapGroup(string.Empty).AddEndpointFilter<ApiKeyFilter>();
 api.MapUserEndpoints();
