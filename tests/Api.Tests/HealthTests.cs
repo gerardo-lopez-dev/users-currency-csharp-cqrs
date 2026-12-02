@@ -1,9 +1,6 @@
 using System.Net;
-using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace Api.Tests;
-
-public sealed class ApiFactory : WebApplicationFactory<Program>;
 
 public sealed class HealthTests(ApiFactory factory) : IClassFixture<ApiFactory>
 {
