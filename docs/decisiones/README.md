@@ -31,6 +31,7 @@ Las decisiones se toman antes de codificar y no se reabren sin motivo. Si una ca
 | [0010](0010-contenedor-health-ci.md) | Contenedor, health y CI |
 | [0011](0011-contrato-y-openapi.md) | Contrato primero y el OpenAPI generado |
 | [0012](0012-asistencia-de-ia.md) | Asistencia de IA |
+| [0013](0013-dbcontext-en-application.md) | El `DbContext` en Application |
 
 ## Lo que no está acá
 
