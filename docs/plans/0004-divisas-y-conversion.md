@@ -63,4 +63,4 @@ Cada commit compila y pasa los tests. Los cuatro de código son los del PR #5, r
 
 ## Desvíos
 
-_(Se completa al mostrar el código.)_
+- Se agregó a `AGENTS.md` la convención de que los planes viven en `docs/plans/` y se enlazan desde el backlog (pedido en la aprobación); no estaba en la tabla de archivos del plan.
