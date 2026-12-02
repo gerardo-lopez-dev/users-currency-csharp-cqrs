@@ -118,7 +118,7 @@ Las propuestas se ordenan por cuatro criterios: **durabilidad** (no perder traba
 
 **Propuesta.**
 
-- Documentar los códigos en el OpenAPI generado con `.Produces<>()` (hoy todo figura como `200`; ver [0011](decisiones/0011-contrato-y-openapi.md)).
+- Documentar los códigos en el OpenAPI generado con `.Produces<>()`; ya está hecho y lo verifica `tests/Api.Tests/OpenApiTests.cs` (ver [0011](decisiones/0011-contrato-y-openapi.md)).
 - Errores con `code` estable además del mensaje, para que el cliente decida sin parsear texto.
 - En la versión asíncrona: `Location`, `Retry-After` y un `status` legible.
 - Paginar los errores de un lote grande.

@@ -1,6 +1,6 @@
 # Backlog
 
-Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia está en [AGENTS.md](../AGENTS.md); el qué y el porqué de las decisiones, en la ficha y el resumen del padre.
+Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia está en [AGENTS.md](../AGENTS.md); el qué y el porqué de las decisiones, en [docs/decisiones](decisiones/README.md).
 
 ## Cómo se usa
 
