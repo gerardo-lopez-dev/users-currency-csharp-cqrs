@@ -28,6 +28,20 @@ ASPNETCORE_ENVIRONMENT=Development dotnet run --project src/Api
 - Fuera de Development no se migra al arrancar: usá `dotnet ef database update --project src/Application --startup-project src/Api`.
 - La cadena de conexión se puede pisar con `ConnectionStrings__Default`; una ruta relativa se resuelve contra la raíz del repo.
 
+## Con Docker
+
+```bash
+cp .env.example .env        # y cambiá API_KEY
+docker compose up --build -d
+```
+
+- La API queda en `http://localhost:8080` (Swagger en `/swagger`).
+- El servicio corre en Development: aplica las migraciones y siembra al arrancar, y muestra Swagger.
+- La base vive en el volumen `api-data`, así sobrevive a `docker compose down` (sin `-v`).
+- El healthcheck del contenedor pega en `/health`; `docker compose ps` lo muestra como `healthy`.
+- Si el 8080 de tu máquina está ocupado, cambiá el puerto del host: `API_PORT=8088 docker compose up --build -d`.
+- Para bajarlo: `docker compose down`. Para borrar también la base: `docker compose down -v`.
+
 ## La clave de API
 
 Todo salvo `/health` pide `X-API-KEY`. La de prueba está en `appsettings.json`:
@@ -61,7 +75,7 @@ La comparación es en tiempo constante (`CryptographicOperations.FixedTimeEquals
 | POST | `/currencies` | Crea una moneda |
 | POST | `/currency/convert` | Convierte un monto entre dos monedas |
 | POST | `/users/bulk` | Carga masiva de usuarios |
-| GET | `/health` | Estado del servicio (sin clave) |
+| GET | `/health` | Estado del servicio (sin clave; chequea la base) |
 
 Respuestas: `201` con `Location` al crear, `200` al leer, modificar o convertir, `204` al borrar, `400` de validación, `401` sin clave, `404` si no existe, `409` si el email o el código de moneda se repiten, `413` si el cuerpo pasa el tope y `429` si ya hay una carga masiva en curso. Los errores son Problem Details (`application/problem+json`).
 
@@ -118,10 +132,10 @@ El cuerpo de la carga masiva es el del enunciado (`{ "users": [ ... ] }`); `samp
 - Divisas (C1–C3): listar, crear y convertir con `Task.WhenAll`.
 - Carga masiva: `POST /users/bulk` con resultado por ítem.
 - Tests de integración: 10/10 sobre SQLite temporal.
+- Compose con un servicio, health con `MapHealthChecks` y CI en GitHub Actions.
 
 ## Qué falta
 
-- **Compose, health con `MapHealthChecks` y CI:** `Dockerfile`, `compose.yaml` y GitHub Actions. Va último; si el plazo aprieta, queda como excepción escrita.
 - **`413` y `429`:** cubiertos por prueba manual, no por los tests de integración (el `TestServer` no aplica el límite de Kestrel ni reproduce la concurrencia real).
 - **Acceso de los evaluadores:** se define al entregar.
 - **Contrato:** falta comparar el `openapi/v1.json` generado contra el `contract/openapi.yaml` del padre.
