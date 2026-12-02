@@ -12,5 +12,9 @@ public sealed class HealthTests(ApiFactory factory) : IClassFixture<ApiFactory>
         var response = await client.GetAsync("/health", TestContext.Current.CancellationToken);
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(
+            "Healthy",
+            await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken)
+        );
     }
 }
