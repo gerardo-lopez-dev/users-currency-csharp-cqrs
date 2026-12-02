@@ -16,16 +16,9 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 |---|---|---|---|
 | 0001 | Usuarios: CRUD, API key, validación y Problem Details | [#1](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/1) | `feat/users-crud` (anterior a esta convención) |
 | 0002 | Direcciones: CRUD con borrado en cascada | [#3](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/3), que reemplaza al #2 | `feat/0002-add-addresses` |
+| 0003 | Reglas de ramas y backlog | [#4](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/4) | `docs/0003-add-branch-workflow` |
 
 ## Pendiente
-
-### 0003. Reglas de ramas y backlog
-
-- **Tipo:** `Técnica`
-- **Historia:** como desarrollador quiero la forma de trabajar las ramas escrita y un backlog con números para que cada PR tenga un nombre predecible y el estado no viva en la cabeza de nadie.
-- **Alcance:** `docs/backlog.md`; sección "Ramas" y "Cómo se trabaja cada PR" en `AGENTS.md`; GitHub con *rebase and merge* como única forma de mergear y borrado de la rama al mergear.
-- **Criterios:** ADR 0012, 0016 y 0019 del padre (`backend-foundations`), y el `AGENTS.md` de `library-csharp-layered`.
-- **Estado:** `En curso`
 
 ### 0004. Divisas y conversión
 
