@@ -19,15 +19,16 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 | 0003 | Reglas de ramas y backlog | [#4](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/4) | `docs/0003-add-branch-workflow` |
 | 0004 | Divisas y conversión ([plan](plans/0004-divisas-y-conversion.md)) | [#7](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/7) | `feat/0004-add-currencies` |
 
-## Pendiente
+## En curso
 
 ### 0005. Carga masiva de usuarios
 
 - **Tipo:** `Usuario`
 - **Historia:** como cliente quiero crear muchos usuarios en un solo pedido y saber cuáles fallaron y por qué.
-- **Alcance:** `POST /users/bulk` con `{ "users": [ ... ] }`, `Parallel.ForEachAsync`, resultado por ítem, topes de tamaño, cantidad y concurrencia (`400`/`413`/`429`), y `sample-data/bulk_users_test.json` con contraseña.
-- **Criterios:** obligatorio del enunciado. Los topes y el límite de concurrencia están `TBD` en la ficha.
-- **Estado:** `Pendiente`
+- **Alcance:** `POST /users/bulk` con `{ "users": [ ... ] }`, `Parallel.ForEachAsync`, resultado por ítem, topes de cuerpo, cantidad y concurrencia (`400`/`413`/`429`) y `sample-data/bulk_users_test.json` con contraseña.
+- **Criterios:** obligatorio del enunciado. Topes decididos el 2026-12-02: 5 MB (`413`), 1.000 ítems (`400`) y una carga a la vez (`429`); configurables.
+- **Plan:** [`plans/0005-carga-masiva.md`](plans/0005-carga-masiva.md).
+- **Estado:** `En curso`, en `feat/0005-add-bulk-users`.
 
 ### 0006. Tests de integración
 
@@ -52,5 +53,4 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 
 ## Decisiones abiertas
 
-- Topes de la carga masiva (0005): tamaño del cuerpo, cantidad de ítems y concurrencia.
 - Acceso de los evaluadores: al entregar.
