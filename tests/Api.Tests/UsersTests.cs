@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using Application.Users;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Tests;
 
@@ -48,5 +49,32 @@ public sealed class UsersTests : IntegrationTest
 
         var missing = await Client.GetAsync($"/users/{user.Id}", ct);
         Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
+    }
+
+    [Fact]
+    public async Task Concurrent_duplicate_email_is_a_conflict()
+    {
+        var ct = TestContext.Current.CancellationToken;
+
+        // Otro pedido inserta el mismo email después de la verificación previa del handler. El
+        // índice único falla y el manejador global tiene que devolver 409, no un 500.
+        using var factory = new ApiFactory
+        {
+            Interceptors = [new DuplicateEmailInterceptor("race@test.com")],
+        };
+        using var client = factory.CreateClient();
+        client.DefaultRequestHeaders.Add("X-API-KEY", ApiKey);
+
+        var response = await client.PostAsJsonAsync(
+            "/users",
+            new { name = "Carrera", email = "race@test.com" },
+            ct
+        );
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+
+        var problem = await response.Content.ReadFromJsonAsync<ProblemDetails>(ct);
+        Assert.Equal(409, problem!.Status);
+        Assert.Equal("Conflict", problem.Title);
     }
 }
