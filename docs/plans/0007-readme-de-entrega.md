@@ -2,7 +2,7 @@
 
 - **Historia:** como evaluador quiero un README que me diga cómo correr la API, con qué clave, cómo se crea la base y qué quedó hecho y qué no, sin leer el código.
 - **Rama:** `docs/0007-add-readme`, desde `main` (9f0bdb8).
-- **Estado:** para aprobar. El cierre (0007 → `Hecho`) va en el último commit, con el PR abierto y su propio sí.
+- **Estado:** aprobado el 2026-12-02; PR [#10](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/10).
 
 ## Qué se hace
 
