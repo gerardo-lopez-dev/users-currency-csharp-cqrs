@@ -82,4 +82,4 @@ Si el plan necesita algo que no está decidido en la ficha (una dependencia nuev
 
 ## Estado
 
-Esqueleto, usuarios (U1–U5), direcciones (D1–D4), divisas (C1–C3), carga masiva de usuarios y tests de integración en `main` (PR #1, #3, #7, #8 y #9): `dotnet build` sin warnings y `dotnet test` 10/10, y la API responde con API key. Próximo paso: README de entrega (historia 0007 del backlog).
+Esqueleto, usuarios (U1–U5), direcciones (D1–D4), divisas (C1–C3), carga masiva de usuarios, tests de integración y README de entrega en `main` (PR #1, #3, #7, #8, #9 y #10): `dotnet build` sin warnings y `dotnet test` 10/10, y la API responde con API key. Próximo paso: compose, health con `MapHealthChecks` y CI (historia 0008 del backlog), que va último y puede quedar como excepción escrita.
