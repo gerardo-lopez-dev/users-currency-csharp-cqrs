@@ -7,7 +7,7 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 - **Orden:** las historias `Pendiente` se hacen en el orden en que aparecen.
 - **Estados:** `Pendiente`, `En curso`, `Hecho`.
 - **Número:** una historia pendiente no lleva número. Al empezar se le da el siguiente `NNNN`, que es el de la rama (`<tipo>/NNNN-<verbo>-<tema>`), y se marca `En curso`.
-- **Cierre:** el PR se anota en la fila de la historia, y pasa a `Hecho` cuando entra a `main`.
+- **Cierre:** en el último commit de la rama, la historia pasa a `Hecho` con el enlace al PR. El merge lo hace la persona después.
 - **Tipos:** `Usuario` (lo que ve quien usa la API) o `Técnica` (infraestructura, tests, documentación).
 
 ## Hecho
@@ -18,7 +18,7 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 | 0002 | Direcciones: CRUD con borrado en cascada | [#3](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/3), que reemplaza al #2 | `feat/0002-add-addresses` |
 | 0003 | Reglas de ramas y backlog | [#4](https://github.com/gerardo-lopez-dev/users-currency-csharp-cqrs/pull/4) | `docs/0003-add-branch-workflow` |
 
-## Pendiente
+## En curso
 
 ### 0004. Divisas y conversión
 
@@ -27,7 +27,9 @@ Lo que falta de este repo y lo que ya se hizo. Cómo se trabaja cada historia es
 - **Alcance:** `Currency` con `code` único, `name` y `rateToBase > 0`; migración `AddCurrencies`; `GET` y `POST /currencies`; `POST /currency/convert` con las dos monedas buscadas en paralelo (`Task.WhenAll`); siembra de PYG (tasa 1) y USD (tasa 7300) por `UseSeeding`/`UseAsyncSeeding`.
 - **Criterios:** C1 a C3 del enunciado. `convertedAmount` se redondea a dos decimales con `MidpointRounding.AwayFromZero` y sin ceros finales, para que el ejemplo 100 USD → 730000 PYG salga como `730000`.
 - **Decisiones:** ficha, preguntas 9 y 18.
-- **Estado:** `Pendiente`. El código está escrito y probado a mano, pero todavía sin rama ni commit: espera el merge del 0002.
+- **Estado:** `En curso`, en `feat/0004-add-currencies` (el 0002 ya está en `main`). El código está escrito y probado a mano, pero todavía sin commits.
+
+## Pendiente
 
 ### 0005. Carga masiva de usuarios
 
