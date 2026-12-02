@@ -82,4 +82,4 @@ Si el plan necesita algo que no está decidido en la ficha (una dependencia nuev
 
 ## Estado
 
-Esqueleto, usuarios (U1–U5), direcciones (D1–D4) y divisas (C1–C3) en `main` (PR #1, #3 y #7): `dotnet build` sin warnings y `dotnet test` 1/1, y la API responde con API key. Próximo paso: carga masiva (historia 0005 del backlog).
+Esqueleto, usuarios (U1–U5), direcciones (D1–D4), divisas (C1–C3) y carga masiva de usuarios en `main` (PR #1, #3, #7 y #8): `dotnet build` sin warnings y `dotnet test` 1/1, y la API responde con API key. Próximo paso: tests de integración (historia 0006 del backlog).
