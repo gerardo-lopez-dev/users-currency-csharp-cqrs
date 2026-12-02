@@ -49,7 +49,7 @@ Verificados el 2026-12-02 con el SDK 10.0.115:
 
 Es el mismo flujo de `library-csharp-layered`, sin OpenSpec. La persona interviene tres veces (✋).
 
-1. **Plan.** Se toma la primera historia `Pendiente` de [`docs/backlog.md`](docs/backlog.md), se le da el número siguiente, se marca `En curso` y se crea la rama desde `main` antes de explorar o tocar código. El plan dice qué se hace, con qué archivos y cómo se prueba. Lo que necesita a la persona va a "Preguntas abiertas".
+1. **Plan.** Se toma la primera historia `Pendiente` de [`docs/backlog.md`](docs/backlog.md), se le da el número siguiente, se marca `En curso` y se crea la rama desde `main` (con `git checkout main` y `git pull`, ver "Ramas") antes de explorar o tocar código. El plan dice qué se hace, con qué archivos y cómo se prueba. Lo que necesita a la persona va a "Preguntas abiertas".
 2. ✋ **La persona lee el plan y lo aprueba**, de forma explícita y sobre este plan.
 3. **Código.** Commits chicos, por contexto. Antes de mostrarlo: `dotnet build` y `dotnet test` en verde y prueba manual de los endpoints. Lo que cambió respecto del plan va a "Desvíos".
 4. ✋ **La persona lee el código, lo prueba y aprueba los commits.**
@@ -65,6 +65,7 @@ Si el plan necesita algo que no está decidido en la ficha (una dependencia nuev
 ## Ramas
 
 - Trunk-based: `main` siempre compila y pasa los tests, y nada va directo a `main`.
+- **Antes de empezar una feature nueva:** `git checkout main` y `git pull`, y recién ahí `git checkout -b <rama>`. Así la rama sale siempre de la punta actual de `main`.
 - Una rama corta por PR: `<tipo>/NNNN-<verbo>-<tema>`, con `NNNN` el número de la historia en el backlog. Por ejemplo, `feat/0004-add-currencies`.
 - Si `main` avanzó, la rama se pone al día con `git rebase main`, nunca con merge, y se sube con `git push --force-with-lease`.
 - Si un PR necesita otro que todavía no entró, se abre apilado (base = la rama anterior). Cuando la anterior entra a `main`, se rebasea sobre `main` y se re-apunta el PR a `main`, sin cerrarlo.
