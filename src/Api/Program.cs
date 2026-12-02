@@ -68,6 +68,7 @@ app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 var api = app.MapGroup(string.Empty).AddEndpointFilter<ApiKeyFilter>();
 api.MapUserEndpoints();
+api.MapAddressEndpoints();
 
 app.Run();
 
