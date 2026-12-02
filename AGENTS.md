@@ -82,4 +82,4 @@ Si el plan necesita algo que no está decidido en la ficha (una dependencia nuev
 
 ## Estado
 
-Esqueleto, usuarios (U1–U5), direcciones (D1–D4), divisas (C1–C3), carga masiva, tests de integración, README de entrega y compose con health y CI en `main` (PR #1, #3, #7, #8, #9, #10 y #11): `dotnet build` sin warnings, `dotnet test` 10/10 y el compose levanta la API en 8080 (o `API_PORT`). La entrega está completa y no queda nada abierto: el repo es público (ficha, pregunta 14).
+Esqueleto, usuarios (U1–U5), direcciones (D1–D4), divisas (C1–C3), carga masiva, tests de integración, README de entrega y compose con health y CI en `main` (PR #1 a #17): `dotnet build` sin warnings, `dotnet test` 27/27 y el compose levanta la API en 8080 (o `API_PORT`). La entrega está completa y no queda nada abierto: el repo es público (ficha, pregunta 14).

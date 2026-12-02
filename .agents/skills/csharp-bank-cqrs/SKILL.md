@@ -95,4 +95,4 @@ Carpetas fijas que pide el enunciado: `Application/Users/Commands|Queries`, `App
 
 ## Estado actual
 
-Repo completo y en verde: usuarios (U1–U5), direcciones (D1–D4), divisas (C1–C3), carga masiva, tests de integración (10/10), README de entrega, compose con health y CI. `dotnet build` sin warnings y `dotnet test` 10/10. La entrega está completa; no queda nada abierto (repo público, ficha pregunta 14).
+Repo completo y en verde: usuarios (U1–U5), direcciones (D1–D4), divisas (C1–C3), carga masiva, tests de integración (27/27), README de entrega, compose con health y CI. `dotnet build` sin warnings y `dotnet test` 27/27. La entrega está completa; no queda nada abierto (repo público, ficha pregunta 14).
