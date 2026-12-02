@@ -107,4 +107,32 @@ public sealed class BulkTests : IntegrationTest
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
+
+    [Fact]
+    public async Task Reports_a_race_duplicate_as_an_existing_email()
+    {
+        var ct = TestContext.Current.CancellationToken;
+
+        using var factory = new ApiFactory
+        {
+            Interceptors = [new DuplicateEmailInterceptor("race.bulk@test.com")],
+        };
+        using var client = factory.CreateClient();
+        client.DefaultRequestHeaders.Add("X-API-KEY", ApiKey);
+
+        var response = await client.PostAsJsonAsync(
+            "/users/bulk",
+            new { users = new[] { new { name = "Carrera", email = "race.bulk@test.com" } } },
+            ct
+        );
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var result = await response.Content.ReadFromJsonAsync<BulkCreateUsersResult>(ct);
+        Assert.Equal(0, result!.Created);
+        Assert.Equal(1, result.Failed);
+        Assert.Contains(result.Errors, error =>
+            error.Reason.Contains("Ya existe", StringComparison.Ordinal)
+        );
+    }
 }

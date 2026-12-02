@@ -1,9 +1,11 @@
+using Application.Common;
 using Application.Users.Commands.CreateUser;
 using Domain;
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 namespace Application.Users.Commands.BulkCreateUsers;
@@ -25,7 +27,8 @@ public sealed record BulkCreateUsersResult(
 public sealed class BulkCreateUsersHandler(
     IDbContextFactory<AppDbContext> contextFactory,
     IPasswordHasher<User> passwordHasher,
-    IValidator<CreateUserCommand> itemValidator
+    IValidator<CreateUserCommand> itemValidator,
+    ILogger<BulkCreateUsersHandler> logger
 ) : IRequestHandler<BulkCreateUsersCommand, BulkCreateUsersResult>
 {
     public async Task<BulkCreateUsersResult> Handle(
@@ -132,13 +135,34 @@ public sealed class BulkCreateUsersHandler(
                     db.Users.Add(user);
                     await db.SaveChangesAsync(token);
                 }
-                catch (DbUpdateException) when (!token.IsCancellationRequested)
+                catch (DbUpdateException exception) when (!token.IsCancellationRequested)
                 {
-                    outcomes[position] = $"Ya existe un usuario con el email {email}.";
+                    if (SqliteErrors.IsUniqueViolation(exception))
+                    {
+                        outcomes[position] = $"Ya existe un usuario con el email {email}.";
+                    }
+                    else
+                    {
+                        logger.LogError(
+                            exception,
+                            "No se pudo guardar el usuario {Email} en la carga masiva.",
+                            email
+                        );
+
+                        outcomes[position] =
+                            $"No se pudo guardar el usuario {email} ({exception.GetType().Name}).";
+                    }
                 }
-                catch (Exception) when (!token.IsCancellationRequested)
+                catch (Exception exception) when (!token.IsCancellationRequested)
                 {
-                    outcomes[position] = $"No se pudo crear el usuario {email}.";
+                    logger.LogError(
+                        exception,
+                        "No se pudo crear el usuario {Email} en la carga masiva.",
+                        email
+                    );
+
+                    outcomes[position] =
+                        $"No se pudo crear el usuario {email} ({exception.GetType().Name}).";
                 }
             }
         );
